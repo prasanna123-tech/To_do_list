@@ -1,0 +1,43 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+
+
+
+    
+
+
+<body>
+
+
+
+
+
+<div class="d1">
+    <h2>TO DO</h2>
+
+    <form action="" method="post" style="display:flex; flex-direction:column; gap:12px;">
+        {% csrf_token %}
+
+        <div class="d1A">
+            <label>TASK</label>
+            <input type="text" name="TASK" value="{{data.task}}">
+        </div>
+
+        <div class="d1A">
+            <label>DESCRIPTION</label>
+            <input type="text" name="desc" value="{{data.desc}}">
+        </div>
+
+        {% if var %}
+        <button type="submit">UPDATE</button>
+        {% else %}
+        <button type="submit">REGISTER</button>
+        {% endif %}
+    </form>
+</div>
+
+</body>
+
+
+{% endblock content %}

@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+{% block content%}
+{% load static %}
+
+
+
+<body>
+ 
+
+<div class="d2">
+    <h2>LIST</h2>
+
+    {% for i in data %}
+        <div class="d2A">
+            <a href="{% url 'single' i.id %}">{{ i.task }}</a>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+
+
+{% endblock content %} 

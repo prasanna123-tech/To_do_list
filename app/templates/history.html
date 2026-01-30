@@ -1,0 +1,51 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+
+
+
+<body>
+
+<div class="d3">
+
+    <h2>HISTORY</h2>
+    
+
+
+    {% for i in data %}
+        <div class="d3A">
+            
+        <li id="task-item">
+            {{ i.task }}
+             <button id="delete">🗑️</button>
+
+        
+            
+        </li>
+        
+        </div>
+    {% endfor %}
+
+</div>
+<script>
+   
+    let deleteButtons = document.querySelectorAll("#delete");
+
+    deleteButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            
+            let choice = confirm("Are you sure you want to delete this item?");
+            
+            if (choice) {
+              
+                let li = this.parentElement; 
+                li.remove();
+            } 
+            
+        });
+    });
+</script>
+
+</body>
+
+{% endblock content %}
